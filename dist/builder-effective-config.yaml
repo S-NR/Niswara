@@ -1,0 +1,60 @@
+directories:
+  output: dist
+  buildResources: build
+appId: com.doccompare.app
+productName: DocCompare
+copyright: DocCompare
+files:
+  - filter:
+      - index.html
+      - css/**
+      - js/**
+      - vendor/**
+      - desktop/**
+      - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: DocCompare
+  artifactName: DocCompare-Setup-${version}-windows-${arch}.${ext}
+portable:
+  artifactName: DocCompare-${version}-windows-portable.${ext}
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  category: public.app-category.productivity
+  icon: build/icon.png
+  artifactName: DocCompare-${version}-mac-${arch}.${ext}
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  category: Office
+  icon: build/icon.png
+  maintainer: DocCompare <doccompare@example.com>
+  artifactName: DocCompare-${version}-linux-${arch}.${ext}
+electronVersion: 33.4.11
